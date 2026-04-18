@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cigarette Market in Iceland · 2023–2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap"></noscript>
+<script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+<style>
+/* ═══════  RESET & TOKENS  ═══════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#16100a;--surface:#f6f4f0;--warm:#ede9e1;--paper:#faf8f5;
+  --line:rgba(22,16,10,.07);--line-md:rgba(22,16,10,.13);
+  --text:#1c1510;--muted:#7a756d;--gold:#b8963e;--gold-lt:#d4af6a;
+  --gold-dim:rgba(184,150,62,.12);
+  --red:#b83428;--green:#27774a;
+  --font-d:'Playfair Display',Georgia,serif;
+  --font-b:'DM Sans',system-ui,-apple-system,sans-serif;
+  --radius:5px;
+  --shadow-xs:0 1px 2px rgba(22,16,10,.06);
+  --shadow-sm:0 1px 3px rgba(22,16,10,.05),0 4px 14px rgba(22,16,10,.08);
+  --shadow-md:0 4px 24px rgba(22,16,10,.13),0 1px 4px rgba(22,16,10,.07);
+  --shadow-lg:0 12px 48px rgba(22,16,10,.16),0 4px 16px rgba(22,16,10,.09);
+}
+html{font-size:15px;scroll-behavior:smooth}
+body{font-family:var(--font-b);background:var(--surface);color:var(--text);line-height:1.6;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.038'/%3E%3C/svg%3E")}
+/* ─── Custom scrollbar ─── */
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:var(--surface)}::-webkit-scrollbar-thumb{background:rgba(22,16,10,.18);border-radius:6px}::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+
+/* ═══════  ANIMATIONS  ═══════ */
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeSlide{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+@keyframes pulse-gold{0%,100%{box-shadow:0 0 0 0 rgba(184,150,62,.3)}50%{box-shadow:0 0 0 6px rgba(184,150,62,0)}}
+@keyframes heroAura{0%,100%{opacity:1;transform:scale(1) translate(0,0)}33%{opacity:.5;transform:scale(1.14) translate(4%,-3%)}66%{opacity:.75;transform:scale(1.06) translate(-3%,4%)}}
+.ani{opacity:0;animation:rise .55s cubic-bezier(.22,.68,0,1.15) forwards}
+
+/* ═══════  MASTHEAD  ═══════ */
+.masthead{background:var(--paper);color:var(--text);border-bottom:3px solid var(--gold);position:relative;overflow:hidden}
+.masthead::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(184,150,62,.05) 0%,transparent 50%);pointer-events:none}
+.masthead::after{content:'';position:absolute;bottom:3px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 0%,rgba(184,150,62,.4) 20%,rgba(184,150,62,.4) 80%,transparent 100%);pointer-events:none}
+.mast-inner{max-width:1400px;margin:0 auto;padding:30px 52px;display:flex;align-items:center;justify-content:space-between;gap:32px;position:relative;z-index:1}
+.mast-brand{display:flex;align-items:center;gap:22px}
+.mast-logo{width:90px;height:90px;display:grid;place-items:center;flex-shrink:0}
+.mast-title{font-family:var(--font-d);font-size:22px;font-weight:700;letter-spacing:-.01em}
+.mast-sub{font-size:11px;font-weight:300;color:var(--muted);letter-spacing:.04em;margin-top:3px}
+.mast-tag{font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);text-align:right}
+.mast-date{font-size:11px;font-weight:300;color:var(--muted);margin-top:4px}
+
+/* ═══════  YEAR FILTER BAR  ═══════ */
+.year-bar{position:sticky;top:0;z-index:100;background:rgba(250,248,245,.93);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:2px solid var(--gold);box-shadow:0 4px 28px rgba(22,16,10,.09)}
+.year-bar-inner{max-width:1400px;margin:0 auto;padding:0 52px;display:flex;align-items:center;gap:0}
+.yb-label{font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:14px 20px 14px 0;border-right:1px solid var(--line-md);margin-right:16px;white-space:nowrap}
+.yb-btns{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:10px 0}
+.ybtn{padding:6px 20px;border:1.5px solid var(--line-md);border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;transition:all .22s cubic-bezier(.22,.68,0,1.1);background:transparent;color:var(--text);font-family:var(--font-b);letter-spacing:.01em}
+.ybtn:hover{border-color:var(--gold);color:var(--gold);background:rgba(184,150,62,.06)}
+.ybtn.active{background:var(--ink);color:#f6f4f0;border-color:var(--ink);box-shadow:0 2px 10px rgba(10,10,11,.22)}
+.ybtn.active.y2023{background:#94a3b8;border-color:#94a3b8;box-shadow:0 2px 10px rgba(148,163,184,.3)}
+.ybtn.active.y2024{background:#1e3a5f;border-color:#1e3a5f;box-shadow:0 2px 10px rgba(30,58,95,.3)}
+.ybtn.active.y2025{background:var(--gold);border-color:var(--gold);color:var(--ink);box-shadow:0 2px 10px rgba(184,150,62,.35)}
+.ybtn.active.y2026{background:var(--red);border-color:var(--red);box-shadow:0 2px 10px rgba(192,57,43,.3)}
+.yb-info{margin-left:auto;font-size:11px;color:var(--muted);font-weight:300;padding:14px 0;white-space:nowrap}
+.yb-info strong{color:var(--text);font-weight:600}
+
+/* ═══════  LAYOUT  ═══════ */
+.page{max-width:1400px;margin:0 auto;padding:48px 52px 80px}
+.section{margin-bottom:56px}
+
+/* ═══════  HERO  ═══════ */
+.hero{background:var(--paper);color:var(--text);border-radius:var(--radius);overflow:hidden;display:grid;grid-template-columns:1.1fr 1fr;min-height:268px;box-shadow:var(--shadow-md);border:1px solid var(--line-md)}
+.hero-body{padding:48px 52px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line-md);border-left:4px solid var(--gold);position:relative}
+.hero-body::before{content:'';position:absolute;top:0;left:0;right:0;height:100%;background:radial-gradient(ellipse at 15% 60%,rgba(184,150,62,.16) 0%,transparent 55%),radial-gradient(ellipse at 82% 28%,rgba(184,150,62,.08) 0%,transparent 42%);pointer-events:none;animation:heroAura 12s ease-in-out infinite}
+.hero-eyebrow{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;opacity:.85}
+.hero-h1{font-family:var(--font-d);font-size:34px;font-weight:900;letter-spacing:-.02em;line-height:1.12;margin-bottom:16px}
+.hero-h1 em{font-style:normal;color:var(--gold)}
+.hero-desc{font-size:13px;font-weight:300;color:var(--muted);line-height:1.75;max-width:460px}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.hs{padding:26px 30px;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--line);border-right:1px solid var(--line);transition:background .2s}
+.hs:hover{background:var(--warm)}
+.hs:nth-child(2n){border-right:none}.hs:nth-child(n+3){border-bottom:none}
+.hs-label{font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.hs-val{font-family:var(--font-d);font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1;transition:opacity .2s}
+.hs-note{font-size:11px;font-weight:300;margin-top:8px}
+.hs-note.up{color:var(--green)}.hs-note.dn{color:var(--red)}.hs-note.nu{color:var(--muted)}
+
+/* ═══════  KPI ROW  ═══════ */
+.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line-md);border-radius:var(--radius);overflow:hidden;background:var(--paper);box-shadow:var(--shadow-sm)}
+.kpi{padding:26px 22px 22px;border-right:1px solid var(--line);position:relative;transition:background .22s,transform .22s;cursor:default;overflow:hidden;padding-bottom:18px}
+.kpi:last-child{border-right:none}
+.kpi:hover{background:var(--warm)}
+.kpi::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;transition:height .22s}
+.kpi:hover::after{height:4px}
+.kpi:nth-child(1)::after{background:linear-gradient(90deg,#a07828,var(--gold))}
+.kpi:nth-child(2)::after{background:linear-gradient(90deg,var(--gold),var(--gold-lt))}
+.kpi:nth-child(3)::after{background:linear-gradient(90deg,var(--gold-lt),#e8c87a)}
+.kpi:nth-child(4)::after{background:linear-gradient(90deg,#c9a84c,var(--gold))}
+.kpi:nth-child(5)::after{background:linear-gradient(90deg,#8a6e2a,#b8963e)}
+.kpi-label{font-size:9.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.kpi-val{font-family:var(--font-d);font-size:26px;font-weight:700;letter-spacing:-.02em;transition:opacity .2s}
+.kpi-foot{font-size:11px;color:var(--muted);margin-top:8px;min-height:16px}
+
+/* ═══════  SECTION HEADER  ═══════ */
+.sh{display:flex;align-items:center;gap:18px;margin-bottom:24px;border-bottom:1px solid var(--line-md);padding-bottom:14px}
+.sh-num{font-family:var(--font-d);font-size:40px;font-weight:900;color:var(--gold);line-height:1;letter-spacing:-.03em;min-width:54px;text-align:center;position:relative}
+.sh-num::after{content:'';position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);width:24px;height:2px;background:var(--gold);border-radius:2px;opacity:.6}
+.sh-text h2{font-family:var(--font-d);font-size:21px;font-weight:700;letter-spacing:-.01em}
+.sh-text p{font-size:12px;color:var(--muted);font-weight:300;margin-top:3px}
+.sh-badge{margin-left:auto;padding:5px 16px;border-radius:20px;font-size:11px;font-weight:600;background:var(--ink);color:var(--gold-lt);letter-spacing:.04em;white-space:nowrap;box-shadow:0 2px 8px rgba(10,10,11,.15)}
+
+/* ═══════  CARDS  ═══════ */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+.grid-1-2{display:grid;grid-template-columns:1fr 2fr;gap:24px}
+.card{background:var(--paper);border:1px solid var(--line-md);border-radius:var(--radius);padding:28px 26px 24px;position:relative;overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .24s cubic-bezier(.22,.68,0,1.1),box-shadow .24s ease}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold) 0%,rgba(212,175,106,.4) 50%,transparent 100%)}
+.card-head{font-family:var(--font-d);font-size:14.5px;font-weight:700;margin-bottom:4px}
+.card-sub{font-size:11px;color:var(--muted);font-weight:300;margin-bottom:20px}
+.chart-wrap{position:relative;width:100%}
+.h200{height:200px}.h240{height:240px}.h260{height:260px}.h280{height:280px}.h300{height:300px}.h340{height:340px}.h360{height:360px}
+
+/* ═══════  TABLE  ═══════ */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line-md);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+thead{background:linear-gradient(180deg,#1e1508 0%,var(--ink) 100%);color:#f6f4f0}
+th{padding:12px 15px;font-weight:500;text-align:left;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;user-select:none;white-space:nowrap;transition:color .15s}
+th:hover{color:var(--gold-lt)}
+th.num,td.num{text-align:right}
+th.active-col{color:var(--gold-lt)!important;background:rgba(184,150,62,.08)}
+td{padding:10px 15px;border-bottom:1px solid var(--line)}
+td.active-col{background:rgba(184,150,62,.06);font-weight:600}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:var(--warm)}
+tbody tr:nth-child(even){background:rgba(10,10,11,.018)}
+.rank{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:10px;font-weight:600;background:var(--line-md);color:var(--text)}
+.rank.gold{background:linear-gradient(135deg,var(--gold),var(--gold-lt));color:var(--ink);box-shadow:0 2px 8px rgba(184,150,62,.28)}.rank.silver{background:linear-gradient(135deg,#94a3b8,#b0bec5);color:#fff}.rank.bronze{background:linear-gradient(135deg,#c2703e,#d4875a);color:#fff}
+.badge{display:inline-block;padding:3px 9px;border-radius:10px;font-size:10px;font-weight:600}
+.badge.up{background:rgba(39,119,74,.1);color:var(--green)}
+.badge.dn{background:rgba(192,57,43,.1);color:var(--red)}
+.badge.nu{background:rgba(0,0,0,.05);color:var(--muted)}
+
+/* ═══════  BRAND FILTERS  ═══════ */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.fbtn{padding:5px 14px;border:1.5px solid var(--line-md);border-radius:16px;font-size:10.5px;font-weight:500;cursor:pointer;transition:all .2s cubic-bezier(.22,.68,0,1.1);background:transparent;color:var(--text);font-family:var(--font-b)}
+.fbtn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.fbtn.active{color:#fff;box-shadow:0 2px 8px rgba(10,10,11,.18)}
+
+/* ═══════  INSIGHTS  ═══════ */
+.insights{background:var(--paper);color:var(--text);border-radius:var(--radius);padding:40px 44px;display:grid;grid-template-columns:1fr 1fr;gap:36px;box-shadow:var(--shadow-sm);border:1px solid var(--line-md)}
+.ins-col h3{font-family:var(--font-d);font-size:16px;font-weight:700;margin-bottom:16px;color:var(--gold);letter-spacing:-.01em}
+.ins-item{margin-bottom:14px;padding-left:20px;position:relative;font-size:13px;font-weight:300;line-height:1.7;color:var(--muted)}
+.ins-item::before{content:'';position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(184,150,62,.4)}
+.ins-item strong{color:var(--text);font-weight:600}
+
+/* ═══════  DUFLAND  ═══════ */
+.duf-banner{background:var(--paper);color:var(--text);border-radius:var(--radius);padding:32px 40px;display:flex;align-items:center;gap:28px;margin-bottom:24px;border:1px solid var(--line-md);box-shadow:var(--shadow-sm)}
+.duf-logo{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-lt));display:grid;place-items:center;font-family:var(--font-d);font-size:24px;font-weight:900;color:var(--ink);flex-shrink:0;box-shadow:0 4px 18px rgba(184,150,62,.28)}
+.duf-info h3{font-family:var(--font-d);font-size:19px;font-weight:700}
+.duf-info p{font-size:12px;color:var(--muted);font-weight:300;margin-top:3px}
+
+/* ═══════  YOY STRIP  ═══════ */
+.yoy-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.yoy-card{background:var(--paper);border:1px solid var(--line-md);border-radius:var(--radius);padding:24px 26px 22px;position:relative;overflow:hidden;transition:transform .24s cubic-bezier(.22,.68,0,1.1),box-shadow .24s ease;box-shadow:var(--shadow-sm)}
+.yoy-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.yoy-card-accent{position:absolute;top:0;left:0;right:0;height:3px;transition:background .3s}
+.yoy-label{font-size:9.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.yoy-pct{font-family:var(--font-d);font-size:44px;font-weight:900;line-height:1;letter-spacing:-.03em;transition:color .3s}
+.yoy-pct.up{color:var(--green)}.yoy-pct.dn{color:var(--red)}.yoy-pct.nu{color:var(--muted)}
+.yoy-arrow{font-size:20px;margin-right:3px}
+.yoy-vals{font-size:11px;color:var(--muted);margin-top:12px;font-weight:300;line-height:1.7}
+.yoy-vals strong{color:var(--text);font-weight:600}
+.yoy-empty{grid-column:span 4;text-align:center;padding:32px;color:var(--muted);font-size:13px;font-weight:300;background:var(--paper);border:1px solid var(--line-md);border-radius:var(--radius)}
+@media(max-width:1100px){.yoy-strip{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.yoy-strip{grid-template-columns:1fr 1fr}}
+
+/* ═══════  TRANSITIONS  ═══════ */
+.chart-wrap canvas{transition:opacity .25s}
+.fade{opacity:.4}
+
+/* ═══════  RESPONSIVE  ═══════ */
+@media(max-width:1100px){.hero{grid-template-columns:1fr}.hero-stats{grid-template-columns:repeat(4,1fr)}.hs{border-bottom:none;border-right:1px solid rgba(255,255,255,.06)}.hs:last-child{border-right:none}.grid-2,.grid-1-2{grid-template-columns:1fr}.kpi-row{grid-template-columns:repeat(3,1fr)}.insights{grid-template-columns:1fr}}
+@media(max-width:700px){.page{padding:20px 16px}.mast-inner{padding:18px 16px;flex-direction:column;align-items:flex-start}.year-bar-inner{padding:0 16px}.kpi-row{grid-template-columns:1fr 1fr}.hero-body{padding:28px 24px;border-left-width:3px}.hero-h1{font-size:26px}.grid-3{grid-template-columns:1fr}}
+/* ═══════  FOCUS & A11Y  ═══════ */
+.ybtn:focus-visible,.fbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.ani,.card,.yoy-card,.fbtn{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="mast-inner">
+    <div class="mast-brand">
+      <div class="mast-logo"><img src="Dufland.png" alt="Dufland" style="width:90%;height:90%;object-fit:contain"></div>
+      <div>
+        <div class="mast-title">The Cigarette Market in Iceland</div>
+        <div class="mast-sub">Comprehensive analysis of cigarette sales · Data from ÁTVR</div>
+      </div>
+    </div>
+    <div>
+      <div class="mast-tag">Market Analysis 2023–2026</div>
+      <div class="mast-date">Updated April 2026 · All figures in cigarette packs</div>
+    </div>
+  </div>
+</header>
+
+<!-- YEAR FILTER BAR -->
+<div class="year-bar">
+  <div class="year-bar-inner">
+    <div class="yb-label">Filter by year</div>
+    <div class="yb-btns">
+      <button class="ybtn active" data-year="all" aria-pressed="true">All Years</button>
+      <button class="ybtn y2023" data-year="2023" aria-pressed="false">2023</button>
+      <button class="ybtn y2024" data-year="2024" aria-pressed="false">2024</button>
+      <button class="ybtn y2025" data-year="2025" aria-pressed="false">2025</button>
+      <button class="ybtn y2026" data-year="2026" aria-pressed="false">Q1 2026</button>
+    </div>
+    <div class="yb-info" id="ybInfo">Showing: <strong>all years combined</strong></div>
+  </div>
+</div>
+
+<main class="page">
+
+<!-- HERO -->
+<section class="hero section ani" style="animation-delay:.05s">
+  <div class="hero-body">
+    <div class="hero-eyebrow">Market Overview</div>
+    <h1 class="hero-h1" id="heroTitle">The market contracted by <em>8.3%</em> over two years</h1>
+    <p class="hero-desc" id="heroDesc">From 6.79 million packs in 2023 down to 6.22 million in 2025. Rolf Johansen controls nearly half the market and Winston is by far the most popular brand.</p>
+  </div>
+  <div class="hero-stats">
+    <div class="hs"><div class="hs-label" id="hs1l">Total Market</div><div class="hs-val" id="hs1v">20,736,082</div><div class="hs-note nu" id="hs1n">2023–Q1 2026 combined</div></div>
+    <div class="hs"><div class="hs-label">Suppliers</div><div class="hs-val" id="hs2v">6</div><div class="hs-note nu" id="hs2n">during the period</div></div>
+    <div class="hs"><div class="hs-label">Brands</div><div class="hs-val" id="hs3v">17+</div><div class="hs-note nu" id="hs3n">in the market</div></div>
+    <div class="hs"><div class="hs-label" id="hs4l">Leader</div><div class="hs-val" id="hs4v">Rolf 49%</div><div class="hs-note nu" id="hs4n">Winston #1 brand</div></div>
+  </div>
+</section>
+
+<!-- KPI -->
+<section class="section">
+  <div class="kpi-row">
+    <div class="kpi ani" style="animation-delay:.1s">
+      <div class="kpi-label">Total Sales</div>
+      <div class="kpi-val" id="kpi1">20,736,082</div>
+      <div class="kpi-foot" id="kpi1f">packs, entire period</div>
+    </div>
+    <div class="kpi ani" style="animation-delay:.14s">
+      <div class="kpi-label">Largest Supplier</div>
+      <div class="kpi-val" id="kpi2" style="font-size:18px">Rolf Johansen</div>
+      <div class="kpi-foot" id="kpi2f">49.2% market share 2025</div>
+    </div>
+    <div class="kpi ani" style="animation-delay:.18s">
+      <div class="kpi-label">Most Popular Brand</div>
+      <div class="kpi-val" id="kpi3">Winston</div>
+      <div class="kpi-foot" id="kpi3f">37.3% market share 2025</div>
+    </div>
+    <div class="kpi ani" style="animation-delay:.22s">
+      <div class="kpi-label">Fastest Growing</div>
+      <div class="kpi-val" id="kpi4">Mark 1</div>
+      <div class="kpi-foot" id="kpi4f">+178% from 2023–2025</div>
+    </div>
+    <div class="kpi ani" style="animation-delay:.26s">
+      <div class="kpi-label">Dufland — Austin</div>
+      <div class="kpi-val" id="kpi5">34,250</div>
+      <div class="kpi-foot" id="kpi5f">packs total 2023–2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- YOY STRIP -->
+<section class="section" id="yoySection" style="margin-bottom:40px">
+  <div class="sh" style="margin-bottom:18px">
+    <div class="sh-num" style="font-size:32px">↕</div>
+    <div class="sh-text"><h2>Year-over-Year Comparison</h2><p id="yoySubtitle">Changes in 2025 vs 2024 — select a year to view comparison</p></div>
+  </div>
+  <div class="yoy-strip" id="yoyStrip"></div>
+</section>
+
+<!-- §01 MARKAÐUR -->
+<section class="section ani" style="animation-delay:.12s">
+  <div class="sh">
+    <div class="sh-num">01</div>
+    <div class="sh-text"><h2>Total Market</h2><p>Total number of cigarette packs sold</p></div>
+    <span class="sh-badge" id="sh01badge">All Years</span>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-head">Annual Total Sales</div>
+      <div class="card-sub" id="card01sub">Full-year 2023–2025 and Q1 2026</div>
+      <div class="chart-wrap h280"><canvas id="chYearly"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Monthly Sales</div>
+      <div class="card-sub" id="card01msub">All suppliers combined by month</div>
+      <div class="chart-wrap h280"><canvas id="chMonthly"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- §02 BIRGJAR -->
+<section class="section ani" style="animation-delay:.17s">
+  <div class="sh">
+    <div class="sh-num">02</div>
+    <div class="sh-text"><h2>Supplier Breakdown</h2><p>Market share and supplier trends</p></div>
+    <span class="sh-badge" id="sh02badge">All Years</span>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-head">Supplier Market Share</div>
+      <div class="card-sub" id="card02sub">Relative distribution in percentages</div>
+      <div class="chart-wrap h300"><canvas id="chSupPie"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Supplier Trends 2023–2026</div>
+      <div class="card-sub">Stacked bar chart — packs by supplier per year</div>
+      <div class="chart-wrap h300"><canvas id="chSupStack"></canvas></div>
+    </div>
+  </div>
+  <div style="margin-top:24px">
+    <div class="card">
+      <div class="card-head">Supplier Share Trends — %</div>
+      <div class="card-sub">Each supplier's market share as % of total sales by year · Click supplier to filter</div>
+      <div class="filters" id="supShareFilters"></div>
+      <div class="chart-wrap h260"><canvas id="chSupShare"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- §03 VÖRUMERKI -->
+<section class="section ani" style="animation-delay:.22s">
+  <div class="sh">
+    <div class="sh-num">03</div>
+    <div class="sh-text"><h2>Brands</h2><p>Top brands in the market</p></div>
+    <span class="sh-badge" id="sh03badge">All Years</span>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-head">Top 10 Brands</div>
+      <div class="card-sub" id="card03sub">Total across the entire period</div>
+      <div class="chart-wrap h340"><canvas id="chBrandBar"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Brand Trends 2023–2025</div>
+      <div class="card-sub">Top 6 brands by year — click to filter</div>
+      <div class="filters" id="brandFilters"></div>
+      <div class="chart-wrap h280"><canvas id="chBrandLine"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- §04 MÁNAÐARLEG BIRGJAR -->
+<section class="section ani" style="animation-delay:.27s">
+  <div class="sh">
+    <div class="sh-num">04</div>
+    <div class="sh-text"><h2>Monthly Supplier Trends</h2><p>Supplier breakdown by month</p></div>
+    <span class="sh-badge" id="sh04badge">2025</span>
+  </div>
+  <div class="card">
+    <div class="card-head">Suppliers by Month</div>
+    <div class="card-sub" id="card04sub">Stacked area chart — pack volume per month · 2025</div>
+    <div class="chart-wrap h300"><canvas id="chSupMonthly"></canvas></div>
+  </div>
+</section>
+
+<!-- §05 TOPP 20 -->
+<section class="section ani" style="animation-delay:.32s">
+  <div class="sh">
+    <div class="sh-num">05</div>
+    <div class="sh-text"><h2>Top 20 Products</h2><p>Best-selling products — click a column to sort</p></div>
+    <span class="sh-badge" id="sh05badge">All Years</span>
+  </div>
+  <div class="tbl-wrap">
+    <table id="topTable">
+      <thead>
+        <tr>
+          <th scope="col" style="width:38px">#</th>
+          <th scope="col" data-col="name">Product</th>
+          <th scope="col" data-col="sup">Supplier</th>
+          <th scope="col" class="num" data-col="total">Total</th>
+          <th scope="col" class="num" data-col="y23" id="th23">2023</th>
+          <th scope="col" class="num" data-col="y24" id="th24">2024</th>
+          <th scope="col" class="num" data-col="y25" id="th25">2025</th>
+          <th scope="col" class="num" data-col="y26" id="th26">Q1 2026</th>
+          <th scope="col" class="num">Chg. 23→25</th>
+        </tr>
+      </thead>
+      <tbody id="topBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- §05b Q1 2026 PRODUCT MARKET SHARE -->
+<section class="section ani" style="animation-delay:.37s">
+  <div class="sh">
+    <div class="sh-num">5b</div>
+    <div class="sh-text"><h2>Q1 2026 — Market Share by Product</h2><p>All products from Rolf Johansen, ÍSAM (Ó.Johnson &amp; Kaaber) and Globus</p></div>
+    <span class="sh-badge" style="background:#c0392b;color:#f6f4f0;box-shadow:0 2px 8px #c0392b55">Q1 2026</span>
+  </div>
+  <div class="card">
+    <div class="card-head">Share of Total Q1 2026 Market (1,326,230 packs)</div>
+    <div class="card-sub">All 38 products from these three suppliers · sorted descending · color-coded by supplier</div>
+    <div class="chart-wrap" style="height:1180px"><canvas id="chQ1ProdShare"></canvas></div>
+  </div>
+</section>
+
+<!-- §06 DUFLAND -->
+<section class="section ani" style="animation-delay:.42s">
+  <div class="sh">
+    <div class="sh-num">06</div>
+    <div class="sh-text"><h2>Dufland ehf.</h2><p>Sales of the Austin brand</p></div>
+    <span class="sh-badge" id="sh06badge">All Years</span>
+  </div>
+  <div class="duf-banner">
+    <div class="duf-logo">D</div>
+    <div class="duf-info">
+      <h3>Austin in Iceland</h3>
+      <p>Dufland ehf. entered the market in 2023 · From 1,000 packs in 2023 up to 14,410 packs in 2025 · +1,341% growth</p>
+    </div>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-head">Dufland Total Sales</div>
+      <div class="card-sub">Packs per year</div>
+      <div class="chart-wrap h240"><canvas id="chDufYear"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Austin Variants</div>
+      <div class="card-sub" id="dufPieSub">Distribution between variants 2025</div>
+      <div class="chart-wrap h240"><canvas id="chDufPie"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Market Share</div>
+      <div class="card-sub">Dufland's share of the total market</div>
+      <div class="chart-wrap h240"><canvas id="chDufShare"></canvas></div>
+    </div>
+  </div>
+  <div style="margin-top:20px">
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th scope="col">Austin Product</th><th scope="col" class="num" id="dufTh23">2023</th><th scope="col" class="num" id="dufTh24">2024</th><th scope="col" class="num" id="dufTh25">2025</th><th scope="col" class="num" id="dufTh26">Q1 2026</th><th scope="col" class="num">Change 23→25</th></tr></thead>
+        <tbody id="dufBody">
+          <tr><td>Austin Red</td><td class="num" id="dufRed23">350</td><td class="num" id="dufRed24">6.660</td><td class="num" id="dufRed25">6.210</td><td class="num" id="dufRed26">2.450</td><td class="num"><span class="badge up">+1.674%</span></td></tr>
+          <tr><td>Austin Menthol</td><td class="num" id="dufMen23">300</td><td class="num" id="dufMen24">4.540</td><td class="num" id="dufMen25">4.600</td><td class="num" id="dufMen26">2.050</td><td class="num"><span class="badge up">+1.433%</span></td></tr>
+          <tr><td>Austin Gold</td><td class="num" id="dufGol23">350</td><td class="num" id="dufGol24">2.220</td><td class="num" id="dufGol25">3.600</td><td class="num" id="dufGol26">920</td><td class="num"><span class="badge up">+929%</span></td></tr>
+          <tr style="font-weight:600;background:rgba(184,150,62,.06)"><td>Total</td><td class="num" id="dufTot23">1.000</td><td class="num" id="dufTot24">13.420</td><td class="num" id="dufTot25">14.410</td><td class="num" id="dufTot26">5.420</td><td class="num"><span class="badge up">+1.341%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- §07 INNSÝN -->
+<section class="section ani" style="animation-delay:.47s">
+  <div class="sh">
+    <div class="sh-num">07</div>
+    <div class="sh-text"><h2>Key Insights</h2><p>Main findings and trends</p></div>
+  </div>
+  <div class="insights">
+    <div class="ins-col">
+      <h3>Market Trends</h3>
+      <div class="ins-item">The total market contracted by <strong>8.3%</strong> from 2023 to 2025 — from 6.79M down to 6.22M packs.</div>
+      <div class="ins-item"><strong>Q1 2026</strong> shows a positive trend: +4.7% compared to Q1 2025 (1,326,230 vs 1,265,750 packs).</div>
+      <div class="ins-item"><strong>Winston</strong> is by far the largest brand with 37.3% market share in 2025 — twice the size of Marlboro.</div>
+      <div class="ins-item"><strong>Fitjaborg ehf</strong> exited the market — 79,950 packs in 2023 down to 0 from 2025.</div>
+    </div>
+    <div class="ins-col">
+      <h3>Opportunities</h3>
+      <div class="ins-item"><strong>Mark 1</strong> is the only major brand with strong growth: +178% from 2023 (44,480) to 2025 (123,640 packs).</div>
+      <div class="ins-item"><strong>Rolf Johansen</strong> has strengthened its market share — from 48.7% to 49.2% despite market contraction.</div>
+      <div class="ins-item"><strong>Camel</strong> is the only top-5 brand that grew sales between 2024 and 2025 (+6.5%).</div>
+      <div class="ins-item"><strong>Dufland</strong> showed remarkable growth: 1,000 → 14,410 packs. Market share 0.23% in 2025.</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer style="background:linear-gradient(180deg,#1c1408,#16100a);color:rgba(246,244,240,.28);text-align:center;padding:28px 24px;font-size:11px;font-weight:300;letter-spacing:.04em;border-top:1px solid rgba(184,150,62,.22)">
+  <span style="color:rgba(184,150,62,.5);margin-right:8px">◆</span>Analysis based on ÁTVR sales data 2023–2026 · Prepared by Dufland ehf. · All figures in cigarette packs<span style="color:rgba(184,150,62,.5);margin-left:8px">◆</span>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* ══════════════════════════════════════════════
+   ALL DATA
+══════════════════════════════════════════════ */
+const D = {
+  yearly: {all:20736082, '2023':6785430, '2024':6403430, '2025':6222992, '2026':1326230},
+
+  // Supplier totals by year (+ 'all' = sum)
+  sup: {
+    'Rolf Johansen':    {all:10122992,'2023':3303830,'2024':3109000,'2025':3062422,'2026':647740},
+    'Ó.Johnson & Kaaber':{all:6494090,'2023':2122390,'2024':2014650,'2025':1956850,'2026':400200},
+    'Globus':           {all:3455720,'2023':1162270,'2024':1072840,'2025':993890,'2026':226720},
+    'Urriðafoss':       {all:547240,'2023':115990,'2024':189680,'2025':195420,'2026':46150},
+    'Dufland':          {all:34250,'2023':1000,'2024':13420,'2025':14410,'2026':5420},
+    'Fitjaborg':        {all:83790,'2023':79950,'2024':3840,'2025':0,'2026':0},
+  },
+
+  // Monthly totals (all suppliers) per year
+  monthly: {
+    '2023':[382267,485914,597630,513004,616655,586920,621790,611470,542100,568590,567030,692060],
+    '2024':[407200,474790,513620,531680,559640,528100,606500,518390,514700,537110,506320,705380],
+    '2025':[390200,422420,519850,512750,498330,532410,596630,484300,550490,535790,467670,712152],
+    '2026':[357110,432070,537050,null,null,null,null,null,null,null,null,null],
+  },
+
+  // Supplier monthly per year
+  supMonthly: {"2023":{"Rolf Johansen":[185420,234190,284570,247110,302650,295220,307000,304410,263500,274780,275370,329610],"Ó.Johnson & Kaaber":[109790,145890,186300,162180,194010,186440,197050,186310,172670,183270,183090,215390],"Globus":[70260,86920,101900,87250,105440,99620,105200,107660,92490,97520,94530,113480],"Urriðafoss":[4790,5820,8880,8710,10010,0,7640,9460,10340,9390,13270,27680],"Dufland":[0,0,0,0,0,0,0,0,0,0,0,1000],"Fitjaborg":[12007,13094,15980,7754,4545,5640,4900,3630,3100,3630,770,4900]},"2024":{"Rolf Johansen":[202290,232770,244830,256430,270820,257790,294200,255300,253600,258020,245750,337200],"Ó.Johnson & Kaaber":[118020,146150,164510,165530,176950,165140,188770,157110,160970,174570,161960,234970],"Globus":[72340,83320,90060,91810,94170,87720,103380,86550,83030,86460,82530,111470],"Urriðafoss":[11390,10230,12800,16970,16860,16510,18890,18620,15340,16510,15090,20470],"Dufland":[1250,850,1150,750,840,940,1260,810,1760,1550,990,1270],"Fitjaborg":[1910,1470,270,190,0,0,0,0,0,0,0,0]},"2025":{"Rolf Johansen":[197180,203850,250680,251970,244480,259350,297150,239750,275270,264050,227550,351142],"Ó.Johnson & Kaaber":[114590,133290,168690,161030,160640,168130,182920,150720,168140,168210,151120,229370],"Globus":[64070,69840,82930,82200,79480,86870,97800,78180,86460,82790,73990,109280],"Urriðafoss":[13360,14340,16520,16460,13050,17410,18460,15380,17620,18050,14100,20670],"Dufland":[1000,1100,1030,1090,680,650,300,270,3000,2690,910,1690],"Fitjaborg":[0,0,0,0,0,0,0,0,0,0,0,0]},"2026":{"Rolf Johansen":[178630,208980,260130,0,0,0,0,0,0,0,0,0],"Ó.Johnson & Kaaber":[102040,129910,168250,0,0,0,0,0,0,0,0,0],"Globus":[61240,75090,90390,0,0,0,0,0,0,0,0,0],"Urriðafoss":[13240,15630,17280,0,0,0,0,0,0,0,0,0],"Dufland":[1960,2460,1000,0,0,0,0,0,0,0,0,0],"Fitjaborg":[0,0,0,0,0,0,0,0,0,0,0,0]}},
+
+  // Brand by year
+  brand: {"Winston":{"all":7759010,"2023":2550980,"2024":2397280,"2025":2320170,"2026":490580},"Marlboro":{"all":5697600,"2023":1852700,"2024":1763100,"2025":1727290,"2026":354510},"Capri":{"all":2162440,"2023":706870,"2024":666560,"2025":637900,"2026":151110},"Camel":{"all":2031560,"2023":630650,"2024":611690,"2025":651740,"2026":137480},"L&M":{"all":796490,"2023":269690,"2024":251550,"2025":229560,"2026":45690},"Kent":{"all":542400,"2023":172540,"2024":176290,"2025":159290,"2026":34280},"Prince":{"all":352830,"2023":137200,"2024":107380,"2025":89020,"2026":19230},"Gold":{"all":332410,"2023":122200,"2024":100030,"2025":90500,"2026":19680},"Nero":{"all":293900,"2023":106510,"2024":100640,"2025":71780,"2026":14970},"Mark 1":{"all":289260,"2023":44480,"2024":89960,"2025":123640,"2026":31180}},
+
+  // Country by year
+  country: {"Bandaríkin":{"all":6621220,"2023":2211260,"2024":2040730,"2025":1950070,"2026":419160},"Sviss":{"all":6047920,"2023":1922990,"2024":1861810,"2025":1868720,"2026":394400},"Þýskaland":{"all":4352640,"2023":1368790,"2024":1338560,"2025":1363050,"2026":282240},"Holland":{"all":1935410,"2023":646180,"2024":605460,"2025":558850,"2026":124920},"Pólland":{"all":725190,"2023":236950,"2024":231820,"2025":211430,"2026":44990},"Danmörk":{"all":352830,"2023":137200,"2024":107380,"2025":89020,"2026":19230},"Serbía":{"all":293900,"2023":106510,"2024":100640,"2025":71780,"2026":14970},"Annað":{"all":408930,"2023":155550,"2024":117030,"2025":110072,"2026":26320}},
+
+  // Top 20 products
+  products:[{"name":"Winston Classic Red Box","sup":"Rolf Johansen","y23":577980,"y24":537040,"y25":521330,"y26":108280},{"name":"Marlboro Gold Box","sup":"Ó.Johnson & Kaaber","y23":562570,"y24":533370,"y25":531830,"y26":108050},{"name":"Winston Blue Box","sup":"Rolf Johansen","y23":454690,"y24":426600,"y25":417710,"y26":88350},{"name":"Marlboro Red Box","sup":"Ó.Johnson & Kaaber","y23":448300,"y24":414240,"y25":409160,"y26":79380},{"name":"Capri Menthol 100's","sup":"Globus","y23":390160,"y24":362070,"y25":349120,"y26":83840},{"name":"Winston Classic Red 100's Box","sup":"Rolf Johansen","y23":351170,"y24":338220,"y25":334350,"y26":70190},{"name":"Capri 100's","sup":"Globus","y23":316710,"y24":304490,"y25":288780,"y26":67270},{"name":"Camel Blue Box","sup":"Rolf Johansen","y23":293630,"y24":285680,"y25":304490,"y26":65290},{"name":"Camel KSF Box","sup":"Rolf Johansen","y23":246590,"y24":238180,"y25":254650,"y26":52470},{"name":"Winston Menthol White Box","sup":"Rolf Johansen","y23":257880,"y24":227700,"y25":201180,"y26":42300},{"name":"Marlboro Red 100's Box","sup":"Ó.Johnson & Kaaber","y23":230460,"y24":219790,"y25":209970,"y26":43540},{"name":"Marlboro Gold 100's Box","sup":"Ó.Johnson & Kaaber","y23":210060,"y24":200540,"y25":189390,"y26":38400},{"name":"Marlboro Fine Beyond 20's","sup":"Ó.Johnson & Kaaber","y23":188390,"y24":187920,"y25":166990,"y26":36390},{"name":"Winston Balanced Blue 100's Bo","sup":"Rolf Johansen","y23":141250,"y24":173950,"y25":164270,"y26":36610},{"name":"L&M Blue KSF Box","sup":"Ó.Johnson & Kaaber","y23":163360,"y24":158220,"y25":148510,"y26":30520},{"name":"Winston Slims 100's","sup":"Rolf Johansen","y23":156710,"y24":147350,"y25":146600,"y26":33080},{"name":"Winston XSpression Box","sup":"Rolf Johansen","y23":138190,"y24":131640,"y25":126020,"y26":26440},{"name":"Kent Blue Futura KSF","sup":"Globus","y23":133560,"y24":135740,"y25":120400,"y26":26340},{"name":"Winston White","sup":"Rolf Johansen","y23":131160,"y24":126670,"y25":125990,"y26":27280},{"name":"Marlboro Ice Blast 20's Box","sup":"Ó.Johnson & Kaaber","y23":126470,"y24":120260,"y25":123890,"y26":27400}],
+
+  // Dufland products by year
+  duf: {
+    red:   {'2023':350,'2024':6660,'2025':6210,'2026':2450},
+    men:   {'2023':300,'2024':4540,'2025':4600,'2026':2050},
+    gold:  {'2023':350,'2024':2220,'2025':3600,'2026':920},
+    total: {'2023':1000,'2024':13420,'2025':14410,'2026':5420},
+  }
+};
+
+/* ══════════════════════════════════════════════
+   HELPERS
+══════════════════════════════════════════════ */
+Chart.defaults.font.family = "'DM Sans',system-ui,sans-serif";
+Chart.defaults.font.size = 11;
+Chart.defaults.color = '#7a756d';
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.pointStyleWidth = 8;
+Chart.defaults.plugins.legend.labels.padding = 16;
+Chart.defaults.plugins.tooltip.backgroundColor = '#1c1408';
+Chart.defaults.plugins.tooltip.titleFont = {family:"'DM Sans'",size:11,weight:600};
+Chart.defaults.plugins.tooltip.bodyFont = {family:"'DM Sans'",size:11,weight:400};
+Chart.defaults.plugins.tooltip.padding = 12;
+Chart.defaults.plugins.tooltip.cornerRadius = 6;
+Chart.defaults.plugins.tooltip.borderColor = 'rgba(184,150,62,.25)';
+Chart.defaults.plugins.tooltip.borderWidth = 1;
+Chart.defaults.plugins.tooltip.boxPadding = 4;
+Chart.defaults.animation.duration = 500;
+Chart.defaults.animation.easing = 'easeInOutQuart';
+
+const fmt = n => Math.round(n).toLocaleString('is-IS');
+const GOLD='#b8963e',INK='#16100a';
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const YEARS=['2023','2024','2025','2026'];
+const SUP_NAMES=['Rolf Johansen','Ó.Johnson & Kaaber','Globus','Urriðafoss','Dufland','Fitjaborg'];
+const SUP_COLS={
+  'Rolf Johansen':'#1e3a5f','Ó.Johnson & Kaaber':'#c0392b','Globus':'#2a7a4b',
+  'Urriðafoss':'#8b5cf6','Dufland':'#b8963e','Fitjaborg':'#94a3b8'
+};
+const BRAND_NAMES=['Winston','Marlboro','Capri','Camel','L&M','Kent','Prince','Gold','Nero','Mark 1'];
+const BRAND_COLS={'Winston':'#1e3a5f','Marlboro':'#c0392b','Capri':'#2a7a4b','Camel':'#8b5cf6','L&M':'#e67e22','Mark 1':'#b8963e','Kent':'#0891b2','Prince':'#d946ef','Gold':'#ca8a04','Nero':'#64748b'};
+const YR_LABELS={'all':'All Years','2023':'2023','2024':'2024','2025':'2025','2026':'Q1 2026'};
+const YR_COLORS={'2023':'#94a3b8','2024':'#1e3a5f','2025':GOLD,'2026':'#c0392b'};
+
+/* ══════════════════════════════════════════════
+   YOY DATA  (current vs prior year)
+══════════════════════════════════════════════ */
+const YOY = {
+  'all': [
+    {label:'Total Sales',        sub:'2025 vs 2024',  curr:6222992,  prev:6403430,  pct:-2.8,  fmt:v=>fmt(v)+' packs'},
+    {label:'Rolf Johansen %',   sub:'Market share 2025 vs 2024', curr:49.21, prev:48.55, pct:+1.4,  fmt:v=>v.toFixed(2)+'%'},
+    {label:'Winston Sales',     sub:'2025 vs 2024',  curr:2320170,  prev:2397280,  pct:-3.2,  fmt:v=>fmt(v)+' packs'},
+    {label:'Dufland Sales',     sub:'2025 vs 2024',  curr:14410,    prev:13420,    pct:+7.4,  fmt:v=>fmt(v)+' packs'},
+  ],
+  '2023': null, // base year — no prior
+  '2024': [
+    {label:'Total Sales',       sub:'2024 vs 2023',  curr:6403430,  prev:6785430,  pct:-5.6,  fmt:v=>fmt(v)+' packs'},
+    {label:'Rolf Johansen %',   sub:'Market share',  curr:48.55,    prev:48.69,    pct:-0.3,  fmt:v=>v.toFixed(2)+'%'},
+    {label:'Winston Sales',     sub:'2024 vs 2023',  curr:2397280,  prev:2550980,  pct:-6.0,  fmt:v=>fmt(v)+' packs'},
+    {label:'Dufland Sales',     sub:'2024 vs 2023',  curr:13420,    prev:1000,     pct:+1242, fmt:v=>fmt(v)+' packs'},
+  ],
+  '2025': [
+    {label:'Total Sales',       sub:'2025 vs 2024',  curr:6222992,  prev:6403430,  pct:-2.8,  fmt:v=>fmt(v)+' packs'},
+    {label:'Rolf Johansen %',   sub:'Market share',  curr:49.21,    prev:48.55,    pct:+1.4,  fmt:v=>v.toFixed(2)+'%'},
+    {label:'Winston Sales',     sub:'2025 vs 2024',  curr:2320170,  prev:2397280,  pct:-3.2,  fmt:v=>fmt(v)+' packs'},
+    {label:'Dufland Sales',     sub:'2025 vs 2024',  curr:14410,    prev:13420,    pct:+7.4,  fmt:v=>fmt(v)+' packs'},
+  ],
+  '2026': [
+    {label:'Q1 Sales',          sub:'Q1 2026 vs Q1 2025', curr:1326230, prev:1332470, pct:-0.5, fmt:v=>fmt(v)+' packs'},
+    {label:'Rolf Johansen %',   sub:'Market share Q1 2026',  curr:48.84,   prev:49.21,  pct:-0.8, fmt:v=>v.toFixed(2)+'%'},
+    {label:'Globus %',          sub:'Market share Q1 2026',  curr:17.10,   prev:15.97,  pct:+7.1, fmt:v=>v.toFixed(2)+'%'},
+    {label:'Dufland Sales',     sub:'Q1 2026 vs Q1 2025', curr:5420,    prev:3130,   pct:+73.2,fmt:v=>fmt(v)+' packs'},
+  ],
+};
+
+function renderYoY(yr){
+  const strip = document.getElementById('yoyStrip');
+  const sub   = document.getElementById('yoySubtitle');
+  const items = YOY[yr];
+
+  if(!items){
+    strip.innerHTML = `<div class="yoy-empty">2023 is the base year — no comparison figures are available for this year</div>`;
+    sub.textContent = 'Select 2024, 2025 or Q1 2026 to see YoY comparison';
+    return;
+  }
+
+  const subtitles = {
+    all:'Changes in 2025 vs 2024 — select a year to view other comparison periods',
+    '2024':'Changes in 2024 vs 2023',
+    '2025':'Changes in 2025 vs 2024',
+    '2026':'Changes in Q1 2026 vs Q1 2025',
+  };
+  sub.textContent = subtitles[yr] || subtitles.all;
+
+  strip.innerHTML = items.map(item => {
+    const cls = item.pct > 0 ? 'up' : item.pct < 0 ? 'dn' : 'nu';
+    const arrow = item.pct > 0 ? '↑' : item.pct < 0 ? '↓' : '→';
+    const accentColor = item.pct > 0 ? 'var(--green)' : item.pct < 0 ? 'var(--red)' : 'var(--line-md)';
+    const pctStr = (item.pct > 0 ? '+' : '') + item.pct.toFixed(1) + '%';
+    return `
+      <div class="yoy-card">
+        <div class="yoy-card-accent" style="background:${accentColor}"></div>
+        <div class="yoy-label">${item.label}</div>
+        <div class="yoy-pct ${cls}"><span class="yoy-arrow">${arrow}</span>${pctStr}</div>
+        <div class="yoy-vals">
+          <strong>${item.fmt(item.curr)}</strong><br>
+          <span style="color:var(--muted)">from ${item.fmt(item.prev)}</span><br>
+          <span style="font-size:10px;letter-spacing:.03em">${item.sub}</span>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+/* ══════════════════════════════════════════════
+   BUILD ALL CHARTS
+══════════════════════════════════════════════ */
+const C = {}; // chart instances
+
+/* ── 01 Yearly bar ── */
+C.yearly = new Chart(document.getElementById('chYearly'),{
+  type:'bar',
+  data:{
+    labels:['2023','2024','2025','Q1 2026'],
+    datasets:[{data:[6785430,6403430,6222992,1326230],
+      backgroundColor:[YR_COLORS['2023'],YR_COLORS['2024'],YR_COLORS['2025'],YR_COLORS['2026']],
+      borderRadius:3,barPercentage:.6}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{
+      title:ctx=>ctx[0].label,
+      label:ctx=>{
+        const i=ctx.dataIndex;
+        const v=ctx.parsed.y;
+        const yr=YEARS[i];
+        const prev=i>0?D.yearly[YEARS[i-1]]:null;
+        const chg=prev?((v-prev)/prev*100).toFixed(1):null;
+        const lines=[' '+fmt(v)+' packs'];
+        if(chg) lines.push(' '+(parseFloat(chg)>0?'▲ +':'▼ ')+chg+'% vs '+YEARS[i-1]);
+        return lines;
+      }
+    }}},
+    scales:{y:{grid:{color:'rgba(0,0,0,.05)'},ticks:{callback:v=>(v/1e6).toFixed(2)+'M'},beginAtZero:true},x:{grid:{display:false}}}
+  }
+});
+
+/* ── 01 Monthly lines ── */
+function buildMonthlyDatasets(yr){
+  if(yr==='all'){
+    return YEARS.map(y=>({
+      label:y==='2026'?'Q1 2026':y, data:D.monthly[y],
+      borderColor:YR_COLORS[y], backgroundColor:YR_COLORS[y]+'12',
+      fill:false, tension:.35, pointRadius:y==='2025'?3:2, borderWidth:y==='2025'?2.5:1.5,
+      pointBackgroundColor:YR_COLORS[y],
+      borderDash:y==='2026'?[5,4]:undefined
+    }));
+  }
+  return [{
+    label:yr==='2026'?'Q1 2026':yr, data:D.monthly[yr],
+    borderColor:YR_COLORS[yr], backgroundColor:YR_COLORS[yr]+'20',
+    fill:true, tension:.35, pointRadius:3, borderWidth:2.5, pointBackgroundColor:YR_COLORS[yr]
+  }];
+}
+C.monthly = new Chart(document.getElementById('chMonthly'),{
+  type:'line',
+  data:{labels:MONTHS, datasets:buildMonthlyDatasets('all')},
+  options:{responsive:true,maintainAspectRatio:false,
+    interaction:{mode:'index',intersect:false},
+    plugins:{legend:{position:'bottom'},tooltip:{callbacks:{
+      title:ctx=>ctx[0].label,
+      label:ctx=>{
+        const lbl=ctx.dataset.label;
+        const yr=YEARS.find(y=>(y==='2026'?'Q1 2026':y)===lbl)||lbl;
+        const v=ctx.parsed.y;
+        if(v===null||v===undefined) return null;
+        const ann=D.yearly[yr];
+        const pct=ann?(v/ann*100).toFixed(1):null;
+        const lines=[' '+lbl+': '+fmt(v)+' packs'];
+        if(pct) lines.push(' '+pct+'% of annual total');
+        return lines;
+      }
+    }}},
+    scales:{y:{grid:{color:'rgba(0,0,0,.05)'},ticks:{callback:v=>(v/1000).toFixed(0)+'k'},beginAtZero:false},x:{grid:{display:false}}}
+  }
+});
+
+/* ── 02 Supplier donut ── */
+function supPieData(yr){
+  return SUP_NAMES.map(s=>D.sup[s][yr]||0);
+}
+C.supPie = new Chart(document.getElementById('chSupPie'),{
+  type:'doughnut',
+  data:{labels:SUP_NAMES, datasets:[{data:supPieData('all'),backgroundColor:SUP_NAMES.map(s=>SUP_COLS[s]),borderWidth:2,borderColor:'#faf8f5',hoverOffset:8}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'58%',
+    plugins:{legend:{position:'bottom',labels:{font:{size:10}}},
+      tooltip:{callbacks:{label:ctx=>{
+        const total=ctx.dataset.data.reduce((a,b)=>a+b,0);
+        const rank=ctx.dataset.data.slice().sort((a,b)=>b-a).indexOf(ctx.parsed)+1;
+        return [
+          ' '+ctx.label,
+          ' '+fmt(ctx.parsed)+' packs',
+          ' '+(ctx.parsed/total*100).toFixed(1)+'% market share',
+          ' Rank #'+rank+' supplier'
+        ];
+      }}}
+    }
+  }
+});
+
+/* ── 02 Supplier stacked bar (static, shows all years) ── */
+C.supStack = new Chart(document.getElementById('chSupStack'),{
+  type:'bar',
+  data:{
+    labels:['2023','2024','2025','Q1 2026'],
+    datasets: SUP_NAMES.map(s=>({
+      label:s, data:YEARS.map(y=>D.sup[s][y]||0),
+      backgroundColor:SUP_COLS[s]
+    }))
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    interaction:{mode:'index',intersect:false},
+    plugins:{legend:{position:'bottom',labels:{font:{size:10}}},tooltip:{callbacks:{
+      title:ctx=>ctx[0].label,
+      label:ctx=>{
+        const yr=YEARS[ctx.dataIndex];
+        const v=ctx.parsed.y;
+        const total=D.yearly[yr];
+        const pct=total?(v/total*100).toFixed(1):'';
+        return ' '+ctx.dataset.label+': '+fmt(v)+(pct?' ('+pct+'%)':'');
+      },
+      footer:ctx=>{
+        const yr=YEARS[ctx[0].dataIndex];
+        return 'Year total: '+fmt(D.yearly[yr])+' packs';
+      }
+    }}},
+    scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,grid:{color:'rgba(0,0,0,.05)'},ticks:{callback:v=>(v/1e6).toFixed(1)+'M'}}}
+  }
+});
+
+/* ── 02 Supplier share % lines (filterable) ── */
+const SUP_SHARE_LABELS = ['2023','2024','2025','Q1 2026'];
+const SUP_SHARE_TOTALS = [6785430,6403430,6222992,1326230];
+const SUP_SHARE_NAMES = ['Rolf Johansen','Ó.Johnson & Kaaber','Globus','Urriðafoss','Dufland'];
+let activeSuppliers = new Set(SUP_SHARE_NAMES);
+let supShareChart;
+
+function supSharePct(s){
+  return YEARS.map((y,i)=>{
+    const v = D.sup[s][y]||0;
+    return parseFloat((v/SUP_SHARE_TOTALS[i]*100).toFixed(2));
+  });
+}
+
+function drawSupShare(){
+  if(supShareChart) supShareChart.destroy();
+
+  const active = SUP_SHARE_NAMES.filter(s=>activeSuppliers.has(s));
+  const isSingle = active.length === 1;
+
+  const datasets = active.map(s=>({
+    label: s,
+    data: supSharePct(s),
+    borderColor: SUP_COLS[s],
+    backgroundColor: SUP_COLS[s]+(isSingle?'22':'14'),
+    fill: isSingle,
+    tension:.3,
+    pointRadius:5,
+    pointHoverRadius:8,
+    borderWidth: isSingle ? 3 : 2.5,
+    pointBackgroundColor: SUP_COLS[s],
+    pointBorderColor:'#faf8f5',
+    pointBorderWidth:2,
+  }));
+
+  // Dynamic y-axis: if single supplier zoom in
+  let yMax = 60, yMin = 0;
+  if(isSingle){
+    const vals = supSharePct(active[0]);
+    const mn = Math.min(...vals), mx = Math.max(...vals);
+    const pad = Math.max((mx - mn) * 0.5, 1);
+    yMin = Math.max(0, parseFloat((mn - pad).toFixed(1)));
+    yMax = parseFloat((mx + pad).toFixed(1));
+  }
+
+  supShareChart = new Chart(document.getElementById('chSupShare'),{
+    type:'line',
+    data:{ labels:SUP_SHARE_LABELS, datasets },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      interaction:{mode:'index', intersect:false},
+      plugins:{
+        legend:{display:false},
+        tooltip:{callbacks:{
+          title:ctx=>ctx[0].label,
+          label:ctx=>{
+            const s=ctx.dataset.label;
+            const yr=YEARS[ctx.dataIndex];
+            const abs=D.sup[s][yr]||0;
+            const prev=ctx.dataIndex>0?supSharePct(s)[ctx.dataIndex-1]:null;
+            const chg=prev?(ctx.parsed.y-prev).toFixed(2):null;
+            const lines=[' '+s+': '+ctx.parsed.y.toFixed(2)+'%',' '+fmt(abs)+' packs'];
+            if(chg) lines.push(' '+(parseFloat(chg)>0?'▲ +':'▼ ')+chg+'pp vs '+YEARS[ctx.dataIndex-1]);
+            return lines;
+          }
+        }}
+      },
+      scales:{
+        y:{
+          grid:{color:'rgba(0,0,0,.05)'},
+          ticks:{callback:v=>v+'%'},
+          min:yMin, max:yMax,
+          title:{display:true, text:'Market Share %', font:{size:10}, color:'#7a756d'}
+        },
+        x:{grid:{display:false}}
+      }
+    }
+  });
+}
+
+// Build supplier filter buttons
+const supShareFiltersEl = document.getElementById('supShareFilters');
+// "Allir" toggle button
+const allBtn = document.createElement('button');
+allBtn.className = 'fbtn';
+allBtn.textContent = 'All';
+allBtn.style.cssText = 'background:var(--ink);border-color:var(--ink);color:#f6f4f0';
+allBtn.onclick = ()=>{
+  const allActive = activeSuppliers.size === SUP_SHARE_NAMES.length;
+  if(allActive){
+    // deselect all
+    activeSuppliers.clear();
+    supShareFiltersEl.querySelectorAll('.sup-fbtn').forEach(b=>{
+      b.classList.remove('active');
+      const s=b.dataset.sup;
+      b.style.cssText=`background:transparent;border-color:${SUP_COLS[s]};color:${SUP_COLS[s]}`;
+    });
+    allBtn.style.cssText='background:transparent;border-color:var(--line-md);color:var(--text)';
+  } else {
+    // select all
+    SUP_SHARE_NAMES.forEach(s=>activeSuppliers.add(s));
+    supShareFiltersEl.querySelectorAll('.sup-fbtn').forEach(b=>{
+      b.classList.add('active');
+      const s=b.dataset.sup;
+      b.style.cssText=`background:${SUP_COLS[s]};border-color:${SUP_COLS[s]};color:#fff`;
+    });
+    allBtn.style.cssText='background:var(--ink);border-color:var(--ink);color:#f6f4f0';
+  }
+  drawSupShare();
+};
+supShareFiltersEl.appendChild(allBtn);
+
+// Separator
+const sep = document.createElement('span');
+sep.style.cssText='width:1px;height:22px;background:var(--line-md);margin:0 4px;align-self:center;display:inline-block';
+supShareFiltersEl.appendChild(sep);
+
+SUP_SHARE_NAMES.forEach(s=>{
+  const btn = document.createElement('button');
+  btn.className = 'fbtn sup-fbtn active';
+  btn.dataset.sup = s;
+  // Short display name
+  const shortName = s==='Ó.Johnson & Kaaber'?'Ó.Johnson':s==='Rolf Johansen'?'Rolf Johansen':s;
+  btn.textContent = shortName;
+  btn.style.cssText = `background:${SUP_COLS[s]};border-color:${SUP_COLS[s]};color:#fff`;
+  btn.onclick = ()=>{
+    if(activeSuppliers.has(s)){
+      activeSuppliers.delete(s);
+      btn.classList.remove('active');
+      btn.style.cssText=`background:transparent;border-color:${SUP_COLS[s]};color:${SUP_COLS[s]}`;
+    } else {
+      activeSuppliers.add(s);
+      btn.classList.add('active');
+      btn.style.cssText=`background:${SUP_COLS[s]};border-color:${SUP_COLS[s]};color:#fff`;
+    }
+    // Update "Allir" button state
+    if(activeSuppliers.size===SUP_SHARE_NAMES.length){
+      allBtn.style.cssText='background:var(--ink);border-color:var(--ink);color:#f6f4f0';
+    } else {
+      allBtn.style.cssText='background:transparent;border-color:var(--line-md);color:var(--text)';
+    }
+    drawSupShare();
+  };
+  supShareFiltersEl.appendChild(btn);
+});
+
+drawSupShare();
+
+/* ── 03 Brand bar ── */
+function brandBarData(yr){
+  return BRAND_NAMES.map(b=>D.brand[b][yr]||0);
+}
+C.brandBar = new Chart(document.getElementById('chBrandBar'),{
+  type:'bar',
+  data:{labels:BRAND_NAMES, datasets:[{data:brandBarData('all'),backgroundColor:BRAND_NAMES.map(b=>BRAND_COLS[b]),borderRadius:3,barPercentage:.72}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{
+      title:ctx=>ctx[0].label,
+      label:ctx=>{
+        const v=ctx.parsed.x;
+        const total=D.yearly[activeYear];
+        const pct=total?(v/total*100).toFixed(1):null;
+        const lines=[' '+fmt(v)+' packs'];
+        if(pct) lines.push(' '+pct+'% market share');
+        return lines;
+      }
+    }}},
+    scales:{x:{grid:{color:'rgba(0,0,0,.05)'},ticks:{callback:v=>(v/1e6).toFixed(1)+'M'},beginAtZero:true},y:{grid:{display:false}}}
+  }
+});
+
+/* ── 03 Brand trend lines ── */
+const BRAND_LINE_NAMES=['Winston','Marlboro','Capri','Camel','L&M','Mark 1'];
+let activeBrands = new Set(BRAND_LINE_NAMES);
+let brandLineChart;
+
+function drawBrandLines(){
+  if(brandLineChart) brandLineChart.destroy();
+  const ds = BRAND_LINE_NAMES.filter(b=>activeBrands.has(b)).map(b=>({
+    label:b, data:['2023','2024','2025'].map(y=>D.brand[b][y]||0),
+    borderColor:BRAND_COLS[b], backgroundColor:BRAND_COLS[b]+'18',
+    fill:false, tension:.3, pointRadius:4, borderWidth:2.5, pointBackgroundColor:BRAND_COLS[b]
+  }));
+  const BL_YEARS=['2023','2024','2025'];
+  brandLineChart = new Chart(document.getElementById('chBrandLine'),{
+    type:'line',
+    data:{labels:BL_YEARS,datasets:ds},
+    options:{responsive:true,maintainAspectRatio:false,
+      interaction:{mode:'index',intersect:false},
+      plugins:{legend:{display:false},tooltip:{callbacks:{
+        title:ctx=>ctx[0].label,
+        label:ctx=>{
+          const b=ctx.dataset.label;
+          const i=ctx.dataIndex;
+          const yr=BL_YEARS[i];
+          const v=ctx.parsed.y;
+          const total=D.yearly[yr];
+          const pct=total?(v/total*100).toFixed(1):null;
+          const prev=i>0?D.brand[b][BL_YEARS[i-1]]:null;
+          const chg=prev?((v-prev)/prev*100).toFixed(1):null;
+          const lines=[' '+b+': '+fmt(v)+' packs'];
+          if(pct) lines.push(' '+pct+'% market share');
+          if(chg) lines.push(' '+(parseFloat(chg)>0?'▲ +':'▼ ')+chg+'% vs '+BL_YEARS[i-1]);
+          return lines;
+        }
+      }}},
+      scales:{y:{grid:{color:'rgba(0,0,0,.05)'},ticks:{callback:v=>(v/1e6).toFixed(2)+'M'},beginAtZero:false},x:{grid:{display:false}}}
+    }
+  });
+}
+// Brand filter buttons
+const filtersEl = document.getElementById('brandFilters');
+BRAND_LINE_NAMES.forEach(b=>{
+  const btn=document.createElement('button');
+  btn.className='fbtn active';
+  btn.textContent=b;
+  btn.style.cssText=`background:${BRAND_COLS[b]};border-color:${BRAND_COLS[b]};color:#fff`;
+  btn.onclick=()=>{
+    if(activeBrands.has(b)){
+      activeBrands.delete(b);
+      btn.classList.remove('active');
+      btn.style.cssText=`background:transparent;border-color:${BRAND_COLS[b]};color:${BRAND_COLS[b]}`;
+    } else {
+      activeBrands.add(b);
+      btn.classList.add('active');
+      btn.style.cssText=`background:${BRAND_COLS[b]};border-color:${BRAND_COLS[b]};color:#fff`;
+    }
+    drawBrandLines();
+  };
+  filtersEl.appendChild(btn);
+});
+drawBrandLines();
+
+/* ── 04 Supplier monthly stacked area ── */
+function buildSupMonthlyDs(yr){
+  const yrKey = yr==='all'?'2025':yr; // default to 2025 for "all"
+  return SUP_NAMES.map(s=>({
+    label:s, data:D.supMonthly[yrKey][s],
+    borderColor:SUP_COLS[s], backgroundColor:SUP_COLS[s]+'18',
+    fill:true, tension:.35, pointRadius:1.5, borderWidth:2
+  }));
+}
+C.supMonthly = new Chart(document.getElementById('chSupMonthly'),{
+  type:'line',
+  data:{labels:MONTHS, datasets:buildSupMonthlyDs('all')},
+  options:{responsive:true,maintainAspectRatio:false,
+    interaction:{mode:'index',intersect:false},
+    plugins:{legend:{position:'bottom',labels:{font:{size:10}}},tooltip:{callbacks:{
+      title:ctx=>ctx[0].label,
+      label:ctx=>{
+        const v=ctx.parsed.y;
+        if(!v) return null;
+        const monthSum=ctx.chart.data.datasets.reduce((s,ds)=>s+(ds.data[ctx.dataIndex]||0),0);
+        const pct=monthSum?(v/monthSum*100).toFixed(1):null;
+        return ' '+ctx.dataset.label+': '+fmt(v)+(pct?' ('+pct+'%)':'');
+      },
+      footer:ctx=>{
+        const total=ctx.reduce((s,c)=>s+(c.parsed.y||0),0);
+        return 'Month total: '+fmt(total)+' packs';
+      }
+    }}},
+    scales:{y:{stacked:true,grid:{color:'rgba(0,0,0,.05)'},ticks:{callback:v=>(v/1000).toFixed(0)+'k'}},x:{grid:{display:false}}}
+  }
+});
+
+/* ── 05 Top products table ── */
+let tableSortCol='total', tableSortAsc=false;
+function getColVal(p,col){
+  if(col==='total') return (p.y23||0)+(p.y24||0)+(p.y25||0)+(p.y26||0);
+  if(col==='y23') return p.y23||0;
+  if(col==='y24') return p.y24||0;
+  if(col==='y25') return p.y25||0;
+  if(col==='y26') return p.y26||0;
+  return 0;
+}
+
+function renderTable(sortCol, sortAsc, highlightCol){
+  const sc = sortCol||tableSortCol;
+  const sa = sortAsc!==undefined ? sortAsc : tableSortAsc;
+  const sorted = [...D.products].sort((a,b)=>sa?(getColVal(a,sc)-getColVal(b,sc)):(getColVal(b,sc)-getColVal(a,sc)));
+  const tb = document.getElementById('topBody');
+  tb.innerHTML='';
+  // Update active column headers
+  document.querySelectorAll('#topTable th').forEach(th=>{th.classList.remove('active-col')});
+  const colIdMap={'total':3,'y23':4,'y24':5,'y25':6,'y26':7};
+  if(colIdMap[sc]!==undefined){
+    document.querySelectorAll('#topTable th')[colIdMap[sc]]?.classList.add('active-col');
+  }
+  sorted.forEach((p,i)=>{
+    const chg = p.y23>0?((p.y25-p.y23)/p.y23*100).toFixed(1):'—';
+    const chgCls = parseFloat(chg)>0?'up':parseFloat(chg)<0?'dn':'nu';
+    const rCls = i===0?'gold':i===1?'silver':i===2?'bronze':'';
+    const hc = highlightCol;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td><span class="rank ${rCls}">${i+1}</span></td>
+      <td style="font-weight:500">${p.name}</td>
+      <td style="font-size:11px;color:var(--muted)">${p.sup}</td>
+      <td class="num${hc==='total'?' active-col':''}" style="font-weight:600">${fmt((p.y23||0)+(p.y24||0)+(p.y25||0)+(p.y26||0))}</td>
+      <td class="num${hc==='y23'?' active-col':''}">${fmt(p.y23||0)}</td>
+      <td class="num${hc==='y24'?' active-col':''}">${fmt(p.y24||0)}</td>
+      <td class="num${hc==='y25'?' active-col':''}">${fmt(p.y25||0)}</td>
+      <td class="num${hc==='y26'?' active-col':''}">${fmt(p.y26||0)}</td>
+      <td class="num"><span class="badge ${chgCls}">${chg!=='—'?(parseFloat(chg)>0?'+':'')+chg+'%':chg}</span></td>`;
+    tb.appendChild(tr);
+  });
+}
+
+// Table sort click
+document.querySelectorAll('#topTable th[data-col]').forEach(th=>{
+  th.addEventListener('click',()=>{
+    const col=th.dataset.col;
+    if(['total','y23','y24','y25','y26'].includes(col)){
+      if(tableSortCol===col) tableSortAsc=!tableSortAsc; else {tableSortCol=col;tableSortAsc=false;}
+      renderTable(tableSortCol,tableSortAsc,activeYear==='all'?'total':YEAR_TO_COL[activeYear]);
+    }
+  });
+});
+renderTable('total',false,'total');
+
+/* ── 06 Dufland charts ── */
+C.dufYear = new Chart(document.getElementById('chDufYear'),{
+  type:'bar',
+  data:{labels:['2023','2024','2025','Q1 2026'],
+    datasets:[{data:[1000,13420,14410,5420],
+      backgroundColor:[GOLD+'55',GOLD+'77',GOLD,GOLD+'44'],borderRadius:3,barPercentage:.6}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{
+      title:ctx=>ctx[0].label,
+      label:ctx=>{
+        const i=ctx.dataIndex;
+        const yr=YEARS[i];
+        const v=ctx.parsed.y;
+        const total=D.yearly[yr];
+        const pct=total?(v/total*100).toFixed(3)+'%':'';
+        const prev=i>0?D.duf.total[YEARS[i-1]]:null;
+        const chg=prev?((v-prev)/prev*100).toFixed(0):null;
+        const lines=[' '+fmt(v)+' packs'];
+        if(pct) lines.push(' '+pct+' of total market');
+        if(chg) lines.push(' '+(parseFloat(chg)>0?'▲ +':'▼ ')+chg+'% vs '+YEARS[i-1]);
+        return lines;
+      }
+    }}},
+    scales:{y:{grid:{color:'rgba(0,0,0,.05)'},ticks:{callback:v=>fmt(v)},beginAtZero:true},x:{grid:{display:false}}}
+  }
+});
+
+function dufPieData(yr){
+  const y=yr==='all'?'2025':yr;
+  return [D.duf.red[y]||0,D.duf.men[y]||0,D.duf.gold[y]||0];
+}
+C.dufPie = new Chart(document.getElementById('chDufPie'),{
+  type:'doughnut',
+  data:{labels:['Austin Red','Austin Menthol','Austin Gold'],
+    datasets:[{data:dufPieData('all'),backgroundColor:['#c0392b','#2a7a4b',GOLD],borderWidth:2,borderColor:'#faf8f5'}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,cutout:'50%',
+    plugins:{legend:{position:'bottom',labels:{font:{size:10}}},
+      tooltip:{callbacks:{label:ctx=>{
+        const total=ctx.dataset.data.reduce((a,b)=>a+b,0);
+        return [' '+ctx.label+': '+fmt(ctx.parsed)+' packs',' '+(ctx.parsed/total*100).toFixed(1)+'% of Austin sales'];
+      }}}}
+  }
+});
+
+C.dufShare = new Chart(document.getElementById('chDufShare'),{
+  type:'line',
+  data:{labels:['2023','2024','2025'],
+    datasets:[{label:'Market Share %',
+      data:[(1000/6785430*100),(13420/6403430*100),(14410/6222992*100)],
+      borderColor:GOLD,backgroundColor:GOLD+'20',fill:true,tension:.3,pointRadius:5,borderWidth:2.5,pointBackgroundColor:GOLD}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{
+      title:ctx=>ctx[0].label,
+      label:ctx=>{
+        const yr=['2023','2024','2025'][ctx.dataIndex];
+        const abs=D.duf.total[yr]||0;
+        return [' '+ctx.parsed.y.toFixed(3)+'% market share',' '+fmt(abs)+' packs'];
+      }
+    }}},
+    scales:{y:{grid:{color:'rgba(0,0,0,.05)'},ticks:{callback:v=>v.toFixed(2)+'%'},beginAtZero:true},x:{grid:{display:false}}}
+  }
+});
+
+/* ══════════════════════════════════════════════
+   Q1 2026 PRODUCT MARKET SHARE (3 main suppliers)
+══════════════════════════════════════════════ */
+{
+  const Q1_TOTAL = D.yearly['2026'];
+  const TARGETS = ['Rolf Johansen','Ó.Johnson & Kaaber','Globus'];
+  const SUP_LABEL = {'Rolf Johansen':'Rolf Johansen','Ó.Johnson & Kaaber':'ÍSAM','Globus':'Globus'};
+
+  // Full Q1 2026 product list (all 38 products from the 3 suppliers, packs)
+  const rows = [
+    {"name":"Winston Classic Red Box","sup":"Rolf Johansen","val":108280},
+    {"name":"Marlboro Gold Box","sup":"Ó.Johnson & Kaaber","val":108050},
+    {"name":"Winston Blue Box","sup":"Rolf Johansen","val":88350},
+    {"name":"Capri Menthol 100's","sup":"Globus","val":83840},
+    {"name":"Marlboro Red Box","sup":"Ó.Johnson & Kaaber","val":79380},
+    {"name":"Winston Classic Red 100's Box","sup":"Rolf Johansen","val":70190},
+    {"name":"Capri 100's","sup":"Globus","val":67270},
+    {"name":"Camel Blue Box","sup":"Rolf Johansen","val":65290},
+    {"name":"Camel KSF Box","sup":"Rolf Johansen","val":52470},
+    {"name":"Marlboro Red 100's Box","sup":"Ó.Johnson & Kaaber","val":43540},
+    {"name":"Winston Menthol White Box","sup":"Rolf Johansen","val":42300},
+    {"name":"Marlboro Gold 100's Box","sup":"Ó.Johnson & Kaaber","val":38400},
+    {"name":"Winston Balanced Blue 100's Box","sup":"Rolf Johansen","val":36610},
+    {"name":"Marlboro Fine Beyond 20's","sup":"Ó.Johnson & Kaaber","val":36390},
+    {"name":"Winston Slims 100's","sup":"Rolf Johansen","val":33080},
+    {"name":"L&M Blue KSF Box","sup":"Ó.Johnson & Kaaber","val":30520},
+    {"name":"Marlboro Ice Blast 20's Box","sup":"Ó.Johnson & Kaaber","val":27400},
+    {"name":"Winston White","sup":"Rolf Johansen","val":27280},
+    {"name":"Winston XSpression Box","sup":"Rolf Johansen","val":26440},
+    {"name":"Kent Blue Futura KSF","sup":"Globus","val":26340},
+    {"name":"Winston Super Slims Blue","sup":"Rolf Johansen","val":25470},
+    {"name":"Winston Menthol Green Box","sup":"Rolf Johansen","val":20900},
+    {"name":"Prince Red Box","sup":"Globus","val":19230},
+    {"name":"L&M Red KSF Box","sup":"Ó.Johnson & Kaaber","val":15170},
+    {"name":"Lucky Strike Original Red Box","sup":"Globus","val":13650},
+    {"name":"Camel Activate Double Box","sup":"Rolf Johansen","val":12260},
+    {"name":"Gold Coast Red KSF","sup":"Rolf Johansen","val":10470},
+    {"name":"Marlboro Beyond Blue","sup":"Ó.Johnson & Kaaber","val":8600},
+    {"name":"Viceroy Red","sup":"Globus","val":8450},
+    {"name":"Kent Silver Neo","sup":"Globus","val":7940},
+    {"name":"Marlboro Green Box","sup":"Ó.Johnson & Kaaber","val":7830},
+    {"name":"Camel Non-Filter","sup":"Rolf Johansen","val":7460},
+    {"name":"Winston Classic Red Soft","sup":"Rolf Johansen","val":4990},
+    {"name":"Marlboro Micro Touch Blue Superslims","sup":"Ó.Johnson & Kaaber","val":4920},
+    {"name":"Gold Coast Menthol KSF","sup":"Rolf Johansen","val":4850},
+    {"name":"Gold Coast Blue","sup":"Rolf Johansen","val":4360},
+    {"name":"Winston Silver Box","sup":"Rolf Johansen","val":3890},
+    {"name":"Winston Blue Soft","sup":"Rolf Johansen","val":2800},
+  ];
+
+  // Sort descending by Q1 2026 packs
+  rows.sort((a,b)=>b.val-a.val);
+
+  const labels = rows.map(r=>r.name.length>40?r.name.slice(0,38)+'…':r.name);
+  const data   = rows.map(r=>parseFloat((r.val/Q1_TOTAL*100).toFixed(2)));
+  const colors = rows.map(r=>SUP_COLS[r.sup]);
+  const supRaw = rows.map(r=>r.sup);
+  const valRaw = rows.map(r=>r.val);
+
+  new Chart(document.getElementById('chQ1ProdShare'),{
+    type:'bar',
+    data:{labels, datasets:[{
+      label:'Market share %',
+      data,
+      backgroundColor:colors,
+      borderColor:colors,
+      borderWidth:0,
+      borderRadius:3,
+      barThickness:'flex',
+      maxBarThickness:22,
+    }]},
+    options:{
+      indexAxis:'y',
+      responsive:true, maintainAspectRatio:false,
+      layout:{padding:{right:32}},
+      plugins:{
+        legend:{display:false},
+        tooltip:{callbacks:{
+          title:ctx=>rows[ctx[0].dataIndex].name,
+          label:ctx=>{
+            const i=ctx.dataIndex;
+            return [' '+SUP_LABEL[supRaw[i]],' '+ctx.parsed.x.toFixed(2)+'% market share',' '+fmt(valRaw[i])+' packs'];
+          }
+        }}
+      },
+      scales:{
+        x:{
+          grid:{color:'rgba(0,0,0,.05)'},
+          ticks:{callback:v=>v+'%'},
+          title:{display:true, text:'Share of total Q1 2026 market', font:{size:10}, color:'#7a756d'}
+        },
+        y:{grid:{display:false}, ticks:{font:{size:11}, color:'#1c1510'}}
+      },
+      animation:{duration:700}
+    },
+    plugins:[{
+      id:'valueLabels',
+      afterDatasetsDraw(chart){
+        const {ctx} = chart;
+        const meta = chart.getDatasetMeta(0);
+        ctx.save();
+        ctx.font = "600 10px 'DM Sans',system-ui,sans-serif";
+        ctx.fillStyle = '#1c1510';
+        ctx.textBaseline = 'middle';
+        meta.data.forEach((bar,i)=>{
+          const v = data[i];
+          ctx.fillText(' '+v.toFixed(2)+'%', bar.x + 4, bar.y);
+        });
+        ctx.restore();
+      }
+    }]
+  });
+
+  // Legend chips beneath the chart
+  const legendHost = document.querySelector('#chQ1ProdShare').closest('.card');
+  const legend = document.createElement('div');
+  legend.style.cssText = 'display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:14px;font-size:11px;color:#7a756d';
+  TARGETS.forEach(s=>{
+    const total = D.sup[s]['2026']||0;
+    const pct = (total/Q1_TOTAL*100).toFixed(2);
+    const chip = document.createElement('div');
+    chip.style.cssText='display:flex;align-items:center;gap:8px';
+    chip.innerHTML = `<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${SUP_COLS[s]}"></span><strong style="color:#1c1510">${SUP_LABEL[s]}</strong> · ${fmt(total)} packs · ${pct}%`;
+    legend.appendChild(chip);
+  });
+  legendHost.appendChild(legend);
+}
+
+/* ══════════════════════════════════════════════
+   GLOBAL YEAR FILTER
+══════════════════════════════════════════════ */
+let activeYear = 'all';
+const YEAR_TO_COL = {'2023':'y23','2024':'y24','2025':'y25','2026':'y26','all':'total'};
+
+function setYear(yr){
+  activeYear = yr;
+  const label = YR_LABELS[yr];
+
+  // ── YoY strip ──
+  renderYoY(yr);
+
+  // Update info text
+  document.getElementById('ybInfo').innerHTML = 'Showing: <strong>' + (yr==='all'?'all years combined':yr==='2026'?'Q1 2026':yr) + '</strong>';
+
+  // Update section badges — colour-coded by year
+  const badgeBg   = yr==='all'?'var(--ink)':YR_COLORS[yr];
+  const badgeClr  = yr==='2025'?'var(--ink)':'#f6f4f0';
+  const badgeShadow = yr==='all'?'0 2px 8px rgba(10,10,11,.15)':'0 2px 8px '+YR_COLORS[yr]+'55';
+  ['sh01badge','sh02badge','sh03badge','sh05badge','sh06badge'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el){
+      el.textContent=label;
+      el.style.background=badgeBg;
+      el.style.color=badgeClr;
+      el.style.boxShadow=badgeShadow;
+    }
+  });
+  const sb04=document.getElementById('sh04badge');
+  if(sb04){
+    sb04.textContent=yr==='all'?'2025':label;
+    sb04.style.background=yr==='all'?'var(--ink)':YR_COLORS[yr];
+    sb04.style.color=yr==='2025'?'var(--ink)':'#f6f4f0';
+    sb04.style.boxShadow=badgeShadow;
+  }
+
+  // Colour-code table year column headers
+  const thYrMap={'th23':'2023','th24':'2024','th25':'2025','th26':'2026'};
+  Object.entries(thYrMap).forEach(([id,y])=>{
+    const el=document.getElementById(id);
+    if(el){
+      el.style.borderBottom = '3px solid '+(yr==='all'||yr===y?YR_COLORS[y]:'transparent');
+      el.style.color = yr===y?'var(--gold-lt)':'';
+    }
+  });
+
+  // ── Hero ──
+  const heroTexts = {
+    all:{title:'The market contracted by <em>8.3%</em> over two years',desc:'From 6.79 million packs in 2023 down to 6.22 million in 2025. Rolf Johansen controls nearly half the market.'},
+    '2023':{title:'2023 — <em>6.79 million</em> packs in the market',desc:'Largest year of the period. Rolf Johansen with 48.7% share. Winston the most popular brand with 37.6% share.'},
+    '2024':{title:'2024 — The market contracted by <em>5.6%</em>',desc:'Decline from 6.79M to 6.40M packs. Rolf Johansen held its share and Urriðafoss grew sales by 63%.'},
+    '2025':{title:'2025 — Contraction continues, <em>6.22 million</em> packs',desc:'Mark 1 is the only major brand growing (+37%). Dufland exceeds 14,000 packs. Fitjaborg has left the market.'},
+    '2026':{title:'Q1 2026 — Positive trend, <em>+4.7%</em> from Q1 2025',desc:'First three months of 2026: 1,326,230 packs. March 2026 is a strong month with 537,050 packs.'},
+  };
+  const ht = heroTexts[yr]||heroTexts.all;
+  document.getElementById('heroTitle').innerHTML = ht.title;
+  document.getElementById('heroDesc').textContent = ht.desc;
+
+  // Hero stats
+  const mktTotal = D.yearly[yr];
+  document.getElementById('hs1l').textContent = yr==='all'?'Total Market':'Total Market '+label;
+  countUp(document.getElementById('hs1v'), mktTotal);
+  const heroNotes = {
+    all:{hs1:'2023–Q1 2026 combined',hs2:'6 suppliers during the period',hs3:'17+ brands',hs4:'Rolf 49% · Winston #1'},
+    '2023':{hs1:'Largest year of the period',hs2:'6 active suppliers',hs3:'17+ brands',hs4:'Rolf 48.7% · Winston #1'},
+    '2024':{hs1:'▼ 5.6% from 2023',hs2:'5 suppliers (Fitja declining)',hs3:'17+ brands',hs4:'Rolf 48.6% · Winston #1'},
+    '2025':{hs1:'▼ 2.8% from 2024',hs2:'5 active suppliers',hs3:'17+ brands',hs4:'Rolf 49.2% · Winston #1'},
+    '2026':{hs1:'January–March 2026',hs2:'5 suppliers',hs3:'17+ brands',hs4:'Rolf 48.8% · Winston #1'},
+  };
+  const hn = heroNotes[yr]||heroNotes.all;
+  document.getElementById('hs1n').textContent = hn.hs1;
+  document.getElementById('hs1n').className = 'hs-note nu';
+  document.getElementById('hs2n').textContent = hn.hs2;
+  document.getElementById('hs3n').textContent = hn.hs3;
+  document.getElementById('hs4n').textContent = hn.hs4;
+
+  // ── KPI row ──
+  countUp(document.getElementById('kpi1'), mktTotal);
+  document.getElementById('kpi1f').textContent = yr==='all'?'packs, entire period':'packs in '+label;
+  const supTotals = SUP_NAMES.map(s=>({name:s,v:D.sup[s][yr]||0}));
+  const topSup = supTotals.sort((a,b)=>b.v-a.v)[0];
+  const topSupPct = mktTotal>0?(topSup.v/mktTotal*100).toFixed(1):'0';
+  document.getElementById('kpi2').textContent = topSup.name.split(' ').slice(0,2).join(' ') || topSup.name;
+  document.getElementById('kpi2f').textContent = topSupPct+'% market share '+label;
+  const brandTotals = BRAND_NAMES.map(b=>({name:b,v:D.brand[b][yr]||0}));
+  const topBrand = brandTotals.sort((a,b)=>b.v-a.v)[0];
+  const topBrandPct = mktTotal>0?(topBrand.v/mktTotal*100).toFixed(1):'0';
+  document.getElementById('kpi3').textContent = topBrand.name;
+  document.getElementById('kpi3f').textContent = topBrandPct+'% market share '+label;
+  countUp(document.getElementById('kpi5'), D.duf.total[yr]||Object.values(D.duf.total).reduce((a,b)=>a+b,0));
+  document.getElementById('kpi5f').textContent = yr==='all'?'packs total 2023–2026':'packs '+label;
+
+  // ── 01 Yearly bar — highlight selected ──
+  if(yr==='all'){
+    C.yearly.data.datasets[0].backgroundColor = YEARS.map(y=>YR_COLORS[y]);
+  } else {
+    C.yearly.data.datasets[0].backgroundColor = YEARS.map(y=>y===yr?YR_COLORS[yr]:'rgba(10,10,11,.1)');
+  }
+  C.yearly.update('none');
+
+  // ── 01 Monthly chart ──
+  C.monthly.data.datasets = buildMonthlyDatasets(yr);
+  C.monthly.update('none');
+
+  // ── 02 Supplier donut ──
+  C.supPie.data.datasets[0].data = supPieData(yr);
+  C.supPie.update('none');
+  document.getElementById('card02sub').textContent = yr==='all'?'Relative distribution, entire period':'Relative distribution '+label;
+
+  // ── 02 Supplier stacked — highlight selected year ──
+  if(yr==='all'){
+    C.supStack.data.datasets.forEach((ds,i)=>{ds.backgroundColor=SUP_COLS[SUP_NAMES[i]]});
+  } else {
+    const yIdx = YEARS.indexOf(yr);
+    C.supStack.data.datasets.forEach((ds,i)=>{
+      ds.backgroundColor = YEARS.map((_,j)=>j===yIdx?SUP_COLS[SUP_NAMES[i]]:'rgba(10,10,11,.08)');
+    });
+  }
+  C.supStack.update('none');
+
+  // ── 03 Brand bar ──
+  C.brandBar.data.datasets[0].data = brandBarData(yr);
+  C.brandBar.update('none');
+  document.getElementById('card03sub').textContent = yr==='all'?'Total across the entire period':'Sales '+label;
+
+  // ── 04 Supplier monthly ──
+  C.supMonthly.data.datasets = buildSupMonthlyDs(yr);
+  C.supMonthly.update('none');
+  document.getElementById('card04sub').textContent = 'Stacked area chart — pack volume per month · '+(yr==='all'?'2025':label);
+
+  // ── 05 Table ──
+  const highlightCol = YEAR_TO_COL[yr];
+  if(yr!=='all') tableSortCol=highlightCol;
+  renderTable(tableSortCol, tableSortAsc, highlightCol);
+  // Highlight active year column header
+  ['th23','th24','th25','th26'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.classList.remove('active-col');
+  });
+  if(yr!=='all'){
+    const thMap={'2023':'th23','2024':'th24','2025':'th25','2026':'th26'};
+    if(thMap[yr]) document.getElementById(thMap[yr])?.classList.add('active-col');
+  }
+
+  // ── 06 Dufland pie ──
+  C.dufPie.data.datasets[0].data = dufPieData(yr);
+  C.dufPie.update('none');
+  document.getElementById('dufPieSub').textContent = yr==='all'?'Distribution between variants (2025)':'Distribution between variants '+label;
+
+}
+
+// Colour-code table year headers on load
+{const thYrInit={'th23':'2023','th24':'2024','th25':'2025','th26':'2026'};
+Object.entries(thYrInit).forEach(([id,y])=>{
+  const el=document.getElementById(id);
+  if(el) el.style.borderBottom='3px solid '+YR_COLORS[y];
+});}
+
+// Initial render
+renderYoY('all');
+
+/* ── Year button clicks ── */
+document.querySelectorAll('.ybtn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const yr = btn.dataset.year;
+    // Clicking an active year (not "all") resets back to "All Years"
+    if(btn.classList.contains('active') && yr !== 'all'){
+      document.querySelectorAll('.ybtn').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false');});
+      const allBtn = document.querySelector('.ybtn[data-year="all"]');
+      allBtn.classList.add('active');
+      allBtn.setAttribute('aria-pressed','true');
+      setYear('all');
+      return;
+    }
+    document.querySelectorAll('.ybtn').forEach(b=>{
+      b.classList.remove('active');
+      b.setAttribute('aria-pressed','false');
+    });
+    btn.classList.add('active');
+    btn.setAttribute('aria-pressed','true');
+    setYear(yr);
+  });
+});
+
+/* ══════════════════════════════════════════════
+   SCROLL ANIMATIONS
+══════════════════════════════════════════════ */
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.animationPlayState='running';
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:0.06,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.ani').forEach(el=>{
+  el.style.animationPlayState='paused';
+  obs.observe(el);
+});
+
+/* ── Smooth number transitions on year change ── */
+function animateValue(el,from,to,dur=320){
+  if(!el||from===to) return;
+  const start=performance.now();
+  const update=ts=>{
+    const p=Math.min((ts-start)/dur,1);
+    const ease=1-Math.pow(1-p,3);
+    el.style.opacity=.4+ease*.6;
+    if(p<1) requestAnimationFrame(update);
+    else el.style.opacity='';
+  };
+  requestAnimationFrame(update);
+}
+
+
+/* ── Count-up animation for numeric KPI/hero values ── */
+function countUp(el, toVal, dur=550){
+  if(!el) return;
+  const fromVal = parseFloat(el.dataset.numVal ?? toVal);
+  el.dataset.numVal = toVal;
+  if(fromVal === toVal){ el.textContent = fmt(toVal); return; }
+  const start = performance.now();
+  (function tick(ts){
+    const p = Math.min((ts - start) / dur, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmt(Math.round(fromVal + (toVal - fromVal) * ease));
+    if(p < 1) requestAnimationFrame(tick);
+  })(performance.now());
+}
+
+}); // DOMContentLoaded
+</script>
+
+</body>
+
+</html>
